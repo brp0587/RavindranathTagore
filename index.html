@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-lang-key="page_title">Rabindranath Tagore: The Bard of Bengal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Application Structure Plan: A single-page dashboard structure was chosen to provide a dynamic, non-linear overview of Rabindranath Tagore's legacy. This design logically segments his life and work into thematic sections: Key Contributions, a Timeline, and a Broader Legacy section. This architecture allows users to explore his impact through a well-structured narrative that highlights his core ideas and achievements. The primary interaction is a multilingual switcher, ensuring the dashboard is accessible to a wide audience. -->
+    <!-- Visualization & Content Choices:
+        - Content Info: Key contributions in literature, music, and education. Goal: To clearly explain his pivotal role. Viz/Presentation Method: The contributions are presented in distinct, styled cards with icons. Justification: Cards are effective for breaking down complex ideas into digestible chunks. Library/Method: HTML/Tailwind CSS.
+        - Content Info: Key life and career events. Goal: To present his journey chronologically. Viz/Presentation Method: A vertical timeline built with HTML/CSS. Interaction: The user scrolls to navigate the timeline. Justification: A timeline is a universally understood format for displaying chronological information. Library/Method: HTML/Tailwind CSS.
+        - All content is updated dynamically by a multilingual switcher to create a seamless user experience.
+    -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .nav-btn.active {
+            background-color: #9333ea;
+            color: #ffffff;
+        }
+        .concept-card {
+            background-color: #f3e8ff;
+            border-left: 5px solid #9333ea;
+        }
+        .timeline-item {
+            border-left: 3px solid #9333ea;
+        }
+        .timeline-dot {
+            background-color: #9333ea;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-4 md:px-6 py-4 flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+            <div>
+                <h1 class="text-xl md:text-2xl font-bold text-[#1e293b]" data-lang-key="title_header">Rabindranath Tagore: A Legacy</h1>
+            </div>
+            <div class="mt-2 md:mt-0 flex items-center space-x-2 bg-[#f3e8ff] p-1 rounded-full">
+                <button id="lang-en" class="nav-btn px-4 py-2 text-sm font-semibold rounded-full active transition-all duration-300">English</button>
+                <button id="lang-gu" class="nav-btn px-4 py-2 text-sm font-semibold rounded-full transition-all duration-300">ગુજરાતી</button>
+                <button id="lang-hi" class="nav-btn px-4 py-2 text-sm font-semibold rounded-full transition-all duration-300">हिन्दी</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-4 md:px-6 py-8 md:py-12">
+        <section id="intro" class="mb-12 md:mb-16 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4" data-lang-key="hero_title">The Bard of Bengal</h2>
+            <p class="text-lg md:text-xl text-gray-700 max-w-4xl mx-auto mt-4" data-lang-key="hero_subtitle">A tribute to the polymath who reshaped Bengali literature and music, and became the first non-European Nobel laureate in Literature. His work continues to inspire generations.</p>
+        </section>
+
+        <section id="key-concepts" class="mb-12">
+            <h3 class="text-3xl font-semibold text-center mb-6" data-lang-key="contributions_title">Key Contributions</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="concept-card p-6 rounded-lg shadow-md">
+                    <div class="text-4xl text-[#9333ea] mb-4"><i class="fas fa-book-open"></i></div>
+                    <h4 class="text-2xl font-bold mb-2" data-lang-key="literature_title">Literature and the Nobel Prize</h4>
+                    <p class="mb-4 text-gray-700" data-lang-key="literature_desc">Rabindranath Tagore was awarded the Nobel Prize in Literature in 1913 for his work, **Gitanjali**. The collection of poems, known as "Song Offerings," was praised for its profound, sensitive, and beautiful verse. His literary works include over 2,000 songs, numerous poems, short stories, novels, and plays.</p>
+                </div>
+                <div class="concept-card p-6 rounded-lg shadow-md">
+                    <div class="text-4xl text-[#9333ea] mb-4"><i class="fas fa-music"></i></div>
+                    <h4 class="text-2xl font-bold mb-2" data-lang-key="music_art_title">Music and Art</h4>
+                    <p class="mb-4 text-gray-700" data-lang-key="music_art_desc">Tagore was a pioneer in music, with his compositions known as **Rabindra Sangeet**. He composed the national anthems of both India ("Jana Gana Mana") and Bangladesh ("Amar Shonar Bangla"). In his later years, he also took up painting, creating around 2,500 works of art that blended traditional and modern styles.</p>
+                </div>
+                <div class="concept-card p-6 rounded-lg shadow-md">
+                    <div class="text-4xl text-[#9333ea] mb-4"><i class="fas fa-graduation-cap"></i></div>
+                    <h4 class="text-2xl font-bold mb-2" data-lang-key="education_title">Educational Philosophy</h4>
+                    <p class="mb-4 text-gray-700" data-lang-key="education_desc">He was a strong believer in a holistic approach to education. In 1921, he founded the **Visva-Bharati University** in Santiniketan, West Bengal. His vision was to create a place where students could learn in harmony with nature and engage in a free exchange of ideas, blending the best of both Indian and Western traditions.</p>
+                </div>
+                <div class="concept-card p-6 rounded-lg shadow-md">
+                    <div class="text-4xl text-[#9333ea] mb-4"><i class="fas fa-fist-raised"></i></div>
+                    <h4 class="text-2xl font-bold mb-2" data-lang-key="social_impact_title">Social and Political Impact</h4>
+                    <p class="mb-4 text-gray-700" data-lang-key="social_impact_desc">Although not a political leader, Tagore was a vocal advocate for India's independence. In 1919, he publicly renounced the knighthood given to him by the British in protest of the **Jallianwala Bagh massacre**, an act that showed his deep commitment to his country's freedom and justice.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="timeline" class="mb-12">
+            <h3 class="text-3xl font-semibold text-center mb-8" data-lang-key="timeline_title">Life and Career Timeline</h3>
+            <div class="relative max-w-2xl mx-auto">
+                <div class="timeline-item pl-8 pb-8">
+                    <div class="timeline-dot absolute w-4 h-4 rounded-full -left-2 mt-1"></div>
+                    <p class="font-bold text-lg" data-lang-key="timeline_1861_title">1861 - Birth</p>
+                    <p class="text-gray-700" data-lang-key="timeline_1861_desc">Born in Calcutta (now Kolkata), West Bengal, to Debendranath Tagore and Sarada Devi.</p>
+                </div>
+                <div class="timeline-item pl-8 pb-8">
+                    <div class="timeline-dot absolute w-4 h-4 rounded-full -left-2 mt-1"></div>
+                    <p class="font-bold text-lg" data-lang-key="timeline_1913_title">1913 - Nobel Prize</p>
+                    <p class="text-gray-700" data-lang-key="timeline_1913_desc">Awarded the Nobel Prize in Literature for his collection of poems, Gitanjali.</p>
+                </div>
+                <div class="timeline-item pl-8 pb-8">
+                    <div class="timeline-dot absolute w-4 h-4 rounded-full -left-2 mt-1"></div>
+                    <p class="font-bold text-lg" data-lang-key="timeline_1915_title">1915 - Knighthood</p>
+                    <p class="text-gray-700" data-lang-key="timeline_1915_desc">Knighted by King George V, a title he would later renounce.</p>
+                </div>
+                <div class="timeline-item pl-8 pb-8">
+                    <div class="timeline-dot absolute w-4 h-4 rounded-full -left-2 mt-1"></div>
+                    <p class="font-bold text-lg" data-lang-key="timeline_1919_title">1919 - Jallianwala Bagh</p>
+                    <p class="text-gray-700" data-lang-key="timeline_1919_desc">Renounced his knighthood in protest of the Jallianwala Bagh massacre, demonstrating his strong moral stance.</p>
+                </div>
+                <div class="timeline-item pl-8 pb-8">
+                    <div class="timeline-dot absolute w-4 h-4 rounded-full -left-2 mt-1"></div>
+                    <p class="font-bold text-lg" data-lang-key="timeline_1921_title">1921 - Visva-Bharati University</p>
+                    <p class="text-gray-700" data-lang-key="timeline_1921_desc">Founded Visva-Bharati University, a pioneering educational institution centered on a blend of different cultures and ideas.</p>
+                </div>
+                <div class="timeline-item pl-8">
+                    <div class="timeline-dot absolute w-4 h-4 rounded-full -left-2 mt-1"></div>
+                    <p class="font-bold text-lg" data-lang-key="timeline_1941_title">1941 - Demise</p>
+                    <p class="text-gray-700" data-lang-key="timeline_1941_desc">Passed away at the age of 80, leaving behind an unparalleled legacy as a poet, philosopher, and social reformer.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-8 mt-12 border-t border-gray-200 bg-white">
+        <p class="text-gray-600" data-lang-key="footer_text">An interactive tribute to the life and work of Rabindranath Tagore.</p>
+    </footer>
+
+    <script>
+        const translations = {
+            en: {
+                page_title: "Rabindranath Tagore: The Bard of Bengal",
+                title_header: "Rabindranath Tagore: A Legacy",
+                hero_title: "The Bard of Bengal",
+                hero_subtitle: "A tribute to the polymath who reshaped Bengali literature and music, and became the first non-European Nobel laureate in Literature. His work continues to inspire generations.",
+                contributions_title: "Key Contributions",
+                literature_title: "Literature and the Nobel Prize",
+                literature_desc: "Rabindranath Tagore was awarded the Nobel Prize in Literature in 1913 for his work, Gitanjali. The collection of poems, known as \"Song Offerings,\" was praised for its profound, sensitive, and beautiful verse. His literary works include over 2,000 songs, numerous poems, short stories, novels, and plays.",
+                music_art_title: "Music and Art",
+                music_art_desc: "Tagore was a pioneer in music, with his compositions known as Rabindra Sangeet. He composed the national anthems of both India (\"Jana Gana Mana\") and Bangladesh (\"Amar Shonar Bangla\"). In his later years, he also took up painting, creating around 2,500 works of art that blended traditional and modern styles.",
+                education_title: "Educational Philosophy",
+                education_desc: "He was a strong believer in a holistic approach to education. In 1921, he founded the Visva-Bharati University in Santiniketan, West Bengal. His vision was to create a place where students could learn in harmony with nature and engage in a free exchange of ideas, blending the best of both Indian and Western traditions.",
+                social_impact_title: "Social and Political Impact",
+                social_impact_desc: "Although not a political leader, Tagore was a vocal advocate for India's independence. In 1919, he publicly renounced the knighthood given to him by the British in protest of the Jallianwala Bagh massacre, an act that showed his deep commitment to his country's freedom and justice.",
+                timeline_title: "Life and Career Timeline",
+                timeline_1861_title: "1861 - Birth",
+                timeline_1861_desc: "Born in Calcutta (now Kolkata), West Bengal, to Debendranath Tagore and Sarada Devi.",
+                timeline_1913_title: "1913 - Nobel Prize",
+                timeline_1913_desc: "Awarded the Nobel Prize in Literature for his collection of poems, Gitanjali.",
+                timeline_1915_title: "1915 - Knighthood",
+                timeline_1915_desc: "Knighted by King George V, a title he would later renounce.",
+                timeline_1919_title: "1919 - Jallianwala Bagh",
+                timeline_1919_desc: "Renounced his knighthood in protest of the Jallianwala Bagh massacre, demonstrating his strong moral stance.",
+                timeline_1921_title: "1921 - Visva-Bharati University",
+                timeline_1921_desc: "Founded Visva-Bharati University, a pioneering educational institution centered on a blend of different cultures and ideas.",
+                timeline_1941_title: "1941 - Demise",
+                timeline_1941_desc: "Passed away at the age of 80, leaving behind an unparalleled legacy as a poet, philosopher, and social reformer.",
+                footer_text: "An interactive tribute to the life and work of Rabindranath Tagore."
+            },
+            gu: {
+                page_title: "રવીન્દ્રનાથ ટાગોર: બંગાળના બાર્ડ",
+                title_header: "રવીન્દ્રનાથ ટાગોર: એક વારસો",
+                hero_title: "બંગાળના બાર્ડ",
+                hero_subtitle: "એક બહુલ પ્રતિભાશાળી વ્યક્તિને શ્રદ્ધાંજલિ, જેમણે બંગાળી સાહિત્ય અને સંગીતને નવજીવન આપ્યું, અને સાહિત્યમાં પ્રથમ બિન-યુરોપીયન નોબેલ પુરસ્કાર વિજેતા બન્યા. તેમનું કાર્ય પેઢીઓને પ્રેરણા આપવાનું ચાલુ રાખે છે.",
+                contributions_title: "મુખ્ય યોગદાન",
+                literature_title: "સાહિત્ય અને નોબેલ પુરસ્કાર",
+                literature_desc: "રવીન્દ્રનાથ ટાગોરને 1913 માં તેમના કાર્ય, **ગીતાંજલિ** માટે સાહિત્યમાં નોબેલ પુરસ્કાર એનાયત કરવામાં આવ્યો. કવિતાઓનો સંગ્રહ, જેને \"ગીત અર્પણ\" તરીકે ઓળખવામાં આવે છે, તેની ગહન, સંવેદનશીલ અને સુંદર પદ્ય માટે પ્રશંસા કરવામાં આવી. તેમના સાહિત્યિક કાર્યોમાં 2,000 થી વધુ ગીતો, અસંખ્ય કવિતાઓ, ટૂંકી વાર્તાઓ, નવલકથાઓ અને નાટકોનો સમાવેશ થાય છે.",
+                music_art_title: "સંગીત અને કલા",
+                music_art_desc: "ટાગોર સંગીતમાં એક અગ્રણી હતા, તેમની રચનાઓ **રવીન્દ્ર સંગીત** તરીકે ઓળખાય છે. તેમણે ભારત (\"જન ગણ મન\") અને બાંગ્લાદેશ (\"આમાર શોનાર બાંગ્લા\") બંનેના રાષ્ટ્રગીતની રચના કરી. તેમના પછીના વર્ષોમાં, તેમણે ચિત્રકળા પણ અપનાવી, જેમાં પરંપરાગત અને આધુનિક શૈલીઓનું મિશ્રણ કરીને લગભગ 2,500 કલાકૃતિઓનું સર્જન કર્યું.",
+                education_title: "શૈક્ષણિક ફિલસૂફી",
+                education_desc: "તેઓ શિક્ષણ પ્રત્યેના સર્વગ્રાહી અભિગમમાં દૃઢ વિશ્વાસ ધરાવતા હતા. 1921 માં, તેમણે પશ્ચિમ બંગાળના શાંતિનિકેતનમાં **વિશ્વ-ભારતી યુનિવર્સિટી** ની સ્થાપના કરી. તેમનું દ્રષ્ટિકોણ એક એવું સ્થાન બનાવવાનું હતું જ્યાં વિદ્યાર્થીઓ પ્રકૃતિ સાથે સુમેળમાં શીખી શકે અને વિચારોના મુક્ત વિનિમયમાં જોડાઈ શકે, ભારતીય અને પશ્ચિમી બંને પરંપરાઓના શ્રેષ્ઠને મિશ્રિત કરી શકે.",
+                social_impact_title: "સામાજિક અને રાજકીય અસર",
+                social_impact_desc: "રાજકીય નેતા ન હોવા છતાં, ટાગોર ભારતની સ્વતંત્રતાના એક અવાજવાળા સમર્થક હતા. 1919 માં, તેમણે **જલિયાવાલા બાગ હત્યાકાંડ** ના વિરોધમાં બ્રિટિશરો દ્વારા તેમને આપવામાં આવેલ નાઈટહુડ જાહેરમાં છોડી દીધું, જે તેમના દેશની સ્વતંત્રતા અને ન્યાય પ્રત્યેની તેમની ઊંડી પ્રતિબદ્ધતા દર્શાવે છે.",
+                timeline_title: "જીવન અને કારકિર્દીની સમયરેખા",
+                timeline_1861_title: "૧૮૬૧ - જન્મ",
+                timeline_1861_desc: "દેબેન્દ્રનાથ ટાગોર અને શારદા દેવીના પુત્ર તરીકે કોલકાતા, પશ્ચિમ બંગાળમાં જન્મ.",
+                timeline_1913_title: "૧૯૧૩ - નોબેલ પુરસ્કાર",
+                timeline_1913_desc: "તેમના કવિતા સંગ્રહ, ગીતાંજલિ માટે સાહિત્યમાં નોબેલ પુરસ્કાર એનાયત થયો.",
+                timeline_1915_title: "૧૯૧૫ - નાઈટહુડ",
+                timeline_1915_desc: "રાજા જ્યોર્જ V દ્વારા નાઈટહુડથી સન્માનિત, એક પદવી જે તેમણે પાછળથી છોડી દીધી.",
+                timeline_1919_title: "૧૯૧૯ - જલિયાવાલા બાગ",
+                timeline_1919_desc: "જલિયાવાલા બાગ હત્યાકાંડના વિરોધમાં તેમણે તેમનો નાઈટહુડ છોડી દીધો, જે તેમના મજબૂત નૈતિક વલણને દર્શાવે છે.",
+                timeline_1921_title: "૧૯૨૧ - વિશ્વ-ભારતી યુનિવર્સિટી",
+                timeline_1921_desc: "વિશ્વ-ભારતી યુનિવર્સિટીની સ્થાપના કરી, એક અગ્રણી શૈક્ષણિક સંસ્થા જે વિવિધ સંસ્કૃતિઓ અને વિચારોના મિશ્રણ પર કેન્દ્રિત છે.",
+                timeline_1941_title: "૧૯૪૧ - અવસાન",
+                timeline_1941_desc: "80 વર્ષની ઉંમરે અવસાન પામ્યા, કવિ, ફિલસૂફ અને સમાજ સુધારક તરીકે એક અજોડ વારસો પાછળ છોડી ગયા.",
+                footer_text: "રવીન્દ્રનાથ ટાગોરના જીવન અને કાર્યને એક ઇન્ટરેક્ટિવ શ્રદ્ધાંજલિ."
+            },
+            hi: {
+                page_title: "रबीन्द्रनाथ टैगोर: बंगाल के बार्ड",
+                title_header: "रबीन्द्रनाथ टैगोर: एक विरासत",
+                hero_title: "बंगाल के बार्ड",
+                hero_subtitle: "एक बहुज्ञ व्यक्ति को श्रद्धांजलि, जिन्होंने बंगाली साहित्य और संगीत को नया रूप दिया, और साहित्य में पहले गैर-यूरोपीय नोबेल पुरस्कार विजेता बने। उनका काम पीढ़ियों को प्रेरित करता रहता है।",
+                contributions_title: "मुख्य योगदान",
+                literature_title: "साहित्य और नोबेल पुरस्कार",
+                literature_desc: "रबीन्द्रनाथ टैगोर को 1913 में उनके काम, **गीतांजलि** के लिए साहित्य में नोबेल पुरस्कार से सम्मानित किया गया था। कविताओं का यह संग्रह, जिसे \"गीत अर्पण\" के रूप में जाना जाता है, अपनी गहन, संवेदनशील और सुंदर कविता के लिए सराहा गया। उनके साहित्यिक कार्यों में 2,000 से अधिक गीत, अनगिनत कविताएं, लघु कथाएं, उपन्यास और नाटक शामिल हैं।",
+                music_art_title: "संगीत और कला",
+                music_art_desc: "टैगोर संगीत में एक अग्रणी थे, उनकी रचनाओं को **रबीन्द्र संगीत** के रूप में जाना जाता है। उन्होंने भारत (\"जन गण मन\") और बांग्लादेश (\"आमार शोनार बांग्ला\") दोनों के राष्ट्रगान की रचना की। अपने बाद के वर्षों में, उन्होंने चित्रकला भी अपनाई, जिसमें पारंपरिक और आधुनिक शैलियों को मिलाकर लगभग 2,500 कलाकृतियाँ बनाईं।",
+                education_title: "शैक्षिक दर्शन",
+                education_desc: "वह शिक्षा के प्रति एक समग्र दृष्टिकोण में दृढ़ विश्वास रखते थे। 1921 में, उन्होंने पश्चिम बंगाल के शांतिनिकेतन में **विश्व-भारती विश्वविद्यालय** की स्थापना की। उनका दृष्टिकोण एक ऐसी जगह बनाना था जहाँ छात्र प्रकृति के साथ सद्भाव में सीख सकें और विचारों के मुक्त आदान-प्रदान में संलग्न हो सकें, भारतीय और पश्चिमी दोनों परंपराओं का सर्वश्रेष्ठ मिश्रण कर सकें।",
+                social_impact_title: "सामाजिक और राजनीतिक प्रभाव",
+                social_impact_desc: "राजनीतिक नेता न होने के बावजूद, टैगोर भारत की स्वतंत्रता के एक मुखर समर्थक थे। 1919 में, उन्होंने **जलियांवाला बाग हत्याकांड** के विरोध में ब्रिटिशों द्वारा उन्हें दी गई नाइटहुड की उपाधि को सार्वजनिक रूप से त्याग दिया, एक ऐसा कार्य जिसने उनके देश की स्वतंत्रता और न्याय के प्रति उनकी गहरी प्रतिबद्धता को दिखाया।",
+                timeline_title: "जीवन और करियर की समयरेखा",
+                timeline_1861_title: "१९६१ - जन्म",
+                timeline_1861_desc: "देबेन्द्रनाथ टैगोर और सारदा देवी के पुत्र के रूप में कलकत्ता (अब कोलकाता), पश्चिम बंगाल में जन्म।",
+                timeline_1913_title: "१९१३ - नोबेल पुरस्कार",
+                timeline_1913_desc: "अपने कविता संग्रह, गीतांजलि के लिए साहित्य में नोबेल पुरस्कार से सम्मानित।",
+                timeline_1915_title: "१९१५ - नाइटहुड",
+                timeline_1915_desc: "राजा जॉर्ज V द्वारा नाइटहुड से सम्मानित किया गया, एक उपाधि जिसे उन्होंने बाद में त्याग दिया।",
+                timeline_1919_title: "१९१९ - जलियांवाला बाग",
+                timeline_1919_desc: "जलियांवाला बाग हत्याकांड के विरोध में उन्होंने अपना नाइटहुड त्याग दिया, जो उनके मजबूत नैतिक रुख को दर्शाता है।",
+                timeline_1921_title: "१९२१ - विश्व-भारती विश्वविद्यालय",
+                timeline_1921_desc: "विश्व-भारती विश्वविद्यालय की स्थापना की, एक अग्रणी शैक्षिक संस्था जो विभिन्न संस्कृतियों और विचारों के मिश्रण पर केंद्रित है।",
+                timeline_1941_title: "१९४१ - निधन",
+                timeline_1941_desc: "80 वर्ष की आयु में निधन हो गया, जो एक कवि, दार्शनिक और समाज सुधारक के रूप में एक अद्वितीय विरासत छोड़ गए।",
+                footer_text: "रबीन्द्रनाथ टैगोर के जीवन और कार्य को एक इंटरैक्टिव श्रद्धांजलि।"
+            }
+        };
+
+        function changeLanguage(lang) {
+            document.querySelectorAll('[data-lang-key]').forEach(el => {
+                const key = el.getAttribute('data-lang-key');
+                const translation = translations[lang][key] || translations['en'][key];
+                el.innerHTML = translation;
+            });
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`#lang-${lang}`).classList.add('active');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('lang-en').addEventListener('click', () => changeLanguage('en'));
+            document.getElementById('lang-gu').addEventListener('click', () => changeLanguage('gu'));
+            document.getElementById('lang-hi').addEventListener('click', () => changeLanguage('hi'));
+            changeLanguage('en');
+        });
+    </script>
+</body>
+</html>
